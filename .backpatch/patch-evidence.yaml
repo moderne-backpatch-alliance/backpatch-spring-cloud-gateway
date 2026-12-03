@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 3.1.10.1-backpatch-00001
+baseline: v3.1.10+backpatch.baseline
+fixes:
+  - cve: CVE-2025-41253
+    upstream_fix_url: https://github.com/spring-cloud/spring-cloud-gateway/commit/b2b75c601dde83f638c65364eedd4f865e641aa3
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-41253
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-cloud-gateway/commit/dba11c8
+    basis: adapted
+    artifacts:
+      - org.springframework.cloud:spring-cloud-gateway-server
+    note: New in this release; ported onto 3.1.10; fixed at 3.1.10.1-backpatch-00001 (backpatch-spring-cloud-gateway@dba11c8).
+tests:
+  commit: dba11c84179358f16cd194228a58edfd930548db
+  command: mvn -B -T1 -pl spring-cloud-gateway-server -am -Dmaven.javadoc.skip=true -Dtest=!RedisRouteDefinitionRepositoryTests,!RedisRateLimiterTests,!GatewayRedisRouteDefinitionRepositoryEnabledByPropertyTests -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false -Dmaven.test.failure.ignore=true clean test
+  runtime: openjdk version 11.0.20 2023-07-18 LTS, Apache Maven 3.9.16
+  report: spring-cloud-gateway-server-3.1.10.1-backpatch-00001-tests.zip
+  report_sha256: 3d80e56aeef46fb75c48c90c5274fb7cc8d681f6681100036e6ce192fd2572fa
+  result: pass
+  note: "602 tests at the patch commit, 8 of them skipped by the suite, 0 failed, 0 errors. Left out of the run as accepted exceptions: org.springframework.cloud.gateway.route.RedisRouteDefinitionRepositoryTests#org.springframework.cloud.gateway.route.RedisRouteDefinitionRepositoryTests (red at the baseline 3.1.10 on this Mac: Testcontainers 1.17.6's docker-java gets HTTP 400 from Docker Desktop's API proxy (\"Could not find a valid Docker environment\", preflight-baseline.log), an old-client/new-Docker mismatch; a Redis container test (Redis route definition repository), not a test of CVE-2025-41253; left out of the run, needs Peter's yes); org.springframework.cloud.gateway.filter.ratelimit.RedisRateLimiterTests#org.springframework.cloud.gateway.filter.ratelimit.RedisRateLimiterTests (red at the baseline 3.1.10 on this Mac: Testcontainers 1.17.6's docker-java gets HTTP 400 from Docker Desktop's API proxy (\"Could not find a valid Docker environment\", preflight-baseline.log), an old-client/new-Docker mismatch; a Redis container test (Redis rate limiter), not a test of CVE-2025-41253; left out of the run, needs Peter's yes); org.springframework.cloud.gateway.config.GatewayRedisRouteDefinitionRepositoryEnabledByPropertyTests#org.springframework.cloud.gateway.config.GatewayRedisRouteDefinitionRepositoryEnabledByPropertyTests (red at the baseline 3.1.10 on this Mac: Testcontainers 1.17.6's docker-java gets HTTP 400 from Docker Desktop's API proxy (\"Could not find a valid Docker environment\", preflight-baseline.log), an old-client/new-Docker mismatch; a Redis container test (Redis route repository autoconfig), not a test of CVE-2025-41253; left out of the run, needs Peter's yes). Built and tested on Zulu 11.0.20 (Central's 3.1.10 jar names Build-Jdk-Spec 11)."
