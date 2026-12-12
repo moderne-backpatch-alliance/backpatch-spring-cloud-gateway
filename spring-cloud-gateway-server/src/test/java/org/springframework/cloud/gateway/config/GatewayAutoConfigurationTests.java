@@ -34,6 +34,8 @@ import org.springframework.boot.autoconfigure.web.reactive.WebFluxAutoConfigurat
 import org.springframework.boot.test.context.runner.ReactiveWebApplicationContextRunner;
 import org.springframework.cloud.gateway.actuate.GatewayControllerEndpoint;
 import org.springframework.cloud.gateway.actuate.GatewayLegacyControllerEndpoint;
+import org.springframework.cloud.gateway.filter.headers.ForwardedHeadersFilter;
+import org.springframework.cloud.gateway.filter.headers.XForwardedHeadersFilter;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -182,6 +184,35 @@ public class GatewayAutoConfigurationTests {
 
 		assertThat(spec1.protocols()).isEqualTo("p1");
 		assertThat(spec2.protocols()).isNull();
+	}
+
+	@Test
+	public void forwardedHeaderFiltersNotEnabledByDefault() {
+		new ReactiveWebApplicationContextRunner()
+				.withConfiguration(AutoConfigurations.of(WebFluxAutoConfiguration.class,
+						MetricsAutoConfiguration.class,
+						SimpleMetricsExportAutoConfiguration.class,
+						GatewayAutoConfiguration.class))
+				.run(context -> {
+					assertThat(context).doesNotHaveBean(XForwardedHeadersFilter.class)
+							.doesNotHaveBean(ForwardedHeadersFilter.class);
+				});
+	}
+
+	@Test
+	public void forwardedHeaderFiltersEnabledWithProperties() {
+		new ReactiveWebApplicationContextRunner()
+				.withConfiguration(AutoConfigurations.of(WebFluxAutoConfiguration.class,
+						MetricsAutoConfiguration.class,
+						SimpleMetricsExportAutoConfiguration.class,
+						GatewayAutoConfiguration.class))
+				.withPropertyValues("spring.cloud.gateway.forwarded.enabled=true",
+						"spring.cloud.gateway.x-forwarded.enabled=true",
+						"spring.cloud.gateway.trusted-proxies=.*")
+				.run(context -> {
+					assertThat(context).hasSingleBean(XForwardedHeadersFilter.class)
+							.hasSingleBean(ForwardedHeadersFilter.class);
+				});
 	}
 
 	@EnableAutoConfiguration
