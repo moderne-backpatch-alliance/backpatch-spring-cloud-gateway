@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 2.2.10.RELEASE-backpatch-00001
+baseline: v2.2.10.RELEASE+backpatch.baseline
+fixes:
+  - cve: CVE-2025-41235
+    upstream_fix_url: https://github.com/spring-cloud/spring-cloud-gateway/commit/bfe1cb8520eb03a61ad012118154699cda8c1bb2
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-41235
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-cloud-gateway/compare/e28be64~1...0e98a36
+    basis: adapted
+    artifacts:
+      - org.springframework.cloud:spring-cloud-gateway-server
+    note: New in this release; ported onto 2.2.10.RELEASE; fixed at 2.2.10.RELEASE-backpatch-00001 (backpatch-spring-cloud-gateway@e28be64..0e98a36).
+tests:
+  commit: 0e98a3646af950aa2ceb5de88b02d1f9a2bf4a23
+  command: mvn -B -T1 -pl spring-cloud-gateway-server -am -Dmaven.javadoc.skip=true -Dmaven.test.failure.ignore=true clean test
+  runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
+  report: spring-cloud-gateway-server-2.2.10.RELEASE-backpatch-00001-tests.zip
+  report_sha256: a4e9eb67a8f961aa9a63b43cba526908c2ed6b5f89830812c52626834febb232
+  result: pass
+  note: 546 tests at the patch commit, 6 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382 (Central's 2.2.10.RELEASE jar names Build-Jdk 1.8.0_302).
