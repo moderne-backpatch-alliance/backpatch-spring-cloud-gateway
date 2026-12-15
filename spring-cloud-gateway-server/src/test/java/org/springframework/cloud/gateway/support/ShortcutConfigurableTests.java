@@ -78,7 +78,7 @@ public class ShortcutConfigurableTests {
 			}
 		};
 		Map<String, String> args = new HashMap<>();
-		args.put("barproperty", "#{@bar.getInt}");
+		args.put("barproperty", "#{@bar.int}");
 		args.put("arg1", "val1");
 		assertThatThrownBy(() -> {
 			ShortcutType.DEFAULT.normalize(args, shortcutConfigurable, parser,
