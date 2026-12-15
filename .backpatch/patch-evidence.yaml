@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.2.10.RELEASE-backpatch-00001
+release: 2.2.10.RELEASE-backpatch-00002
 baseline: v2.2.10.RELEASE+backpatch.baseline
 fixes:
   - cve: CVE-2025-41235
@@ -10,12 +10,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.cloud:spring-cloud-gateway-server
-    note: New in this release; ported onto 2.2.10.RELEASE; fixed at 2.2.10.RELEASE-backpatch-00001 (backpatch-spring-cloud-gateway@e28be64..0e98a36).
+    note: Carried from 2.2.10.RELEASE-backpatch-00001; ported onto 2.2.10.RELEASE; fixed at 2.2.10.RELEASE-backpatch-00001 (backpatch-spring-cloud-gateway@e28be64..0e98a36).
+  - cve: CVE-2022-22947
+    upstream_fix_url: https://github.com/spring-cloud/spring-cloud-gateway/compare/337cef276bfd8c59fb421bfe7377a9e19c68fe1e~1...39cc3daf463baa97fce869faa355ca9e32b130c5
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2022-22947
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-cloud-gateway/compare/215f8ac~1...9b6993d
+    basis: adapted
+    artifacts:
+      - org.springframework.cloud:spring-cloud-gateway-server
+    note: New in this release; ported onto 2.2.10.RELEASE; fixed at 2.2.10.RELEASE-backpatch-00002 (backpatch-spring-cloud-gateway@215f8ac..9b6993d).
 tests:
-  commit: 0e98a3646af950aa2ceb5de88b02d1f9a2bf4a23
+  commit: 9b6993d9485172c291f7b853bcd6ee9149eed629
   command: mvn -B -T1 -pl spring-cloud-gateway-server -am -Dmaven.javadoc.skip=true -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: spring-cloud-gateway-server-2.2.10.RELEASE-backpatch-00001-tests.zip
-  report_sha256: a4e9eb67a8f961aa9a63b43cba526908c2ed6b5f89830812c52626834febb232
+  report: spring-cloud-gateway-server-2.2.10.RELEASE-backpatch-00002-tests.zip
+  report_sha256: 7ab9f23f25654573401a991daa38cf541743adfdec63450afcc4194d177b9960
   result: pass
-  note: 546 tests at the patch commit, 6 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382 (Central's 2.2.10.RELEASE jar names Build-Jdk 1.8.0_302).
+  note: 551 tests at the patch commit, 7 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382 (Central's 2.2.10.RELEASE jar names Build-Jdk 1.8.0_302).
